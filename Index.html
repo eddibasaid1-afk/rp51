@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعيد - كورس لتعلم البرمجة | Exercices 51-100 Python</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(180deg,#050816,#1b1464 55%,#6a3df0);color:#fff;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:8px;text-align:center;gap:7px}
+#banner{width:min(96vw,520px);background:linear-gradient(90deg,#FFD60A,#ff9f1a);color:#1b1464;font-size:20px;font-weight:bold;padding:9px;border-radius:14px}
+#stage{width:min(92vw,34dvh);aspect-ratio:1/1;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 0 30px #00e5ff55;background:radial-gradient(circle at 50% 35%,#2b3a8f,#070b24 75%);flex:none;margin:0 auto}
+svg{width:100%;height:100%;display:block}
+#lips{transform-origin:200px 268px;transform:scaleY(.35)}
+.talking #lips{animation:lips .18s infinite alternate}
+@keyframes lips{from{transform:scaleY(.3)}to{transform:scaleY(1.2)}}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 3.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+#timer{position:absolute;top:10px;left:10px;background:#ff4757;padding:5px 13px;border-radius:20px;font-weight:bold;z-index:4}
+#scene{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);padding:5px 13px;border-radius:20px;font-weight:bold;z-index:4}
+#board{background:#101a33;border:1px solid #00e5ff66;border-radius:16px;padding:10px 14px;width:min(96vw,520px);text-align:left;flex:1;min-height:0}
+#title{font-size:21px;font-weight:bold;color:#FFD60A;text-align:center}
+.label{font-weight:bold;color:#7CFC00;margin-top:7px;font-size:14px}
+.code{background:#000;color:#7CFC00;border-radius:10px;padding:8px;margin-top:3px;font-family:monospace;font-size:14px;white-space:pre-wrap;direction:ltr}
+#result{background:#fff;color:#123;border-radius:10px;padding:8px;margin-top:3px;font-family:monospace;font-size:19px;font-weight:bold;direction:ltr;text-align:center}
+#text{font-size:16px;text-align:center;margin-top:8px}
+.bar{width:min(96vw,520px);height:9px;background:rgba(255,255,255,.3);border-radius:10px;overflow:hidden;flex:none}
+#fill{height:100%;width:0%;background:#00e5ff}
+.btns{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;flex:none}
+button{border:0;padding:10px 16px;border-radius:30px;font-size:14px;font-weight:bold;cursor:pointer;background:#7CFC00;color:#123}
+.white{background:#fff;color:#6a3df0}
+</style>
+</head>
+<body>
+<div id="banner">💻 سعيد - كورس لتعلم البرمجة 🐍</div>
+<div id="stage">
+<div id="scene">🐍 Exercice 51 / 100</div><div id="timer">⏱ 20s</div>
+<svg viewBox="0 0 400 400">
+<path d="M70 400 Q85 330 150 318 L250 318 Q315 330 330 400Z" fill="#9fb4d8"/>
+<circle cx="200" cy="352" r="16" fill="#00e5ff"/>
+<rect x="178" y="292" width="44" height="42" rx="12" fill="#c98f76"/>
+<path d="M92 150 Q78 40 200 34 Q322 40 308 150 L322 300 Q292 318 282 268 L282 150 Q282 78 200 74 Q118 78 118 150 L118 268 Q108 318 78 300Z" fill="#241a4d"/>
+<ellipse cx="200" cy="190" rx="86" ry="112" fill="#f2c4ab"/>
+<path d="M114 150 Q118 62 200 58 Q282 62 286 150 Q252 104 200 102 Q148 104 114 150Z" fill="#c7d6f2"/>
+<circle cx="200" cy="86" r="12" fill="#00e5ff"/>
+<path d="M96 190 Q96 70 200 62 Q304 70 304 190" fill="none" stroke="#c7d6f2" stroke-width="17"/>
+<rect x="76" y="172" width="42" height="78" rx="20" fill="#9fb4d8"/>
+<rect x="282" y="172" width="42" height="78" rx="20" fill="#9fb4d8"/>
+<circle cx="97" cy="211" r="12" fill="#00e5ff"/>
+<circle cx="303" cy="211" r="12" fill="#00e5ff"/>
+<path d="M303 246 Q300 292 248 292" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="242" cy="292" r="9" fill="#00e5ff"/>
+<path d="M140 168 Q162 156 184 167M216 167 Q238 156 260 168" fill="none" stroke="#4a2c22" stroke-width="7"/>
+<g class="eye"><ellipse cx="162" cy="190" rx="17" ry="11" fill="#fff"/><circle cx="162" cy="190" r="8" fill="#168fd6"/><circle cx="162" cy="190" r="3.5" fill="#071426"/></g>
+<g class="eye"><ellipse cx="238" cy="190" rx="17" ry="11" fill="#fff"/><circle cx="238" cy="190" r="8" fill="#168fd6"/><circle cx="238" cy="190" r="3.5" fill="#071426"/></g>
+<path d="M200 198 Q192 228 200 236" fill="none" stroke="#c98f76" stroke-width="5"/>
+<ellipse id="lips" cx="200" cy="268" rx="25" ry="14" fill="#c94f68"/>
+</svg>
+</div>
+<div id="board">
+<div id="title">Exercices 51 à 100</div>
+<div class="label">Exemple complet :</div><div class="code" id="code"></div>
+<div class="label">▶ Résultat :</div><div id="result"></div>
+<div id="text"></div>
+</div>
+<div class="bar"><div id="fill"></div></div>
+<div class="btns">
+<button onclick="playAll()">▶ Tout lire - 51 à 100</button>
+<button class="white" onclick="prev()">⬅ Avant</button>
+<button class="white" onclick="playOne()">🔊 Écouter</button>
+<button class="white" onclick="next()">Après ➜</button>
+<button class="white" onclick="stopAll()">⏹ Stop</button>
+</div>
+<script>
+const L=[
+["Dictionnaire",'personne = {"nom": "Said", "age": 30, "ville": "Casa"}\nprint(personne["nom"])\nprint(personne["ville"])',"On crée, puis on lit.","Said / Casa"],
+["Clé",'personne = {"nom": "Said", "age": 30}\nprint(personne["nom"])\nprint(personne["age"])',"On lit avec les clés.","Said / 30"],
+["Ajouter clé",'personne = {"nom": "Said"}\npersonne["age"] = 30\npersonne["ville"] = "Casa"\nprint(personne)',"On ajoute age et ville.","nom=Said, age=30, ville=Casa"],
+["keys",'personne = {"nom": "Said", "age": 30}\ncles = list(personne.keys())\nprint(cles)',"Les clés seulement.","nom, age"],
+["values",'personne = {"nom": "Said", "age": 30}\nvaleurs = list(personne.values())\nprint(valeurs)',"Les valeurs seulement.","Said, 30"],
+["items",'personne = {"nom": "Said", "age": 30}\nfor cle, valeur in personne.items():\n    print(cle, valeur)',"Clé et valeur ensemble.","nom Said / age 30"],
+["get",'personne = {"nom": "Said"}\nville = personne.get("ville", "Casa")\nprint(ville)',"Valeur par défaut Casa.","Casa"],
+["Liste de dicts","users = [{'nom':'Amina','age':25}, {'nom':'Yassine','age':28}]\nfor u in users:\n    print(u['nom'], u['age'])","On lit chaque personne.","Amina 25 / Yassine 28"],
+["Compréhension","nombres = [1, 2, 3, 4]\ncarres = [x*x for x in nombres]\nprint(carres)","Chaque nombre au carré.","1, 4, 9, 16"],
+["Copie liste",'fruits = ["pomme", "banane"]\ncopie = fruits.copy()\ncopie.append("orange")\nprint(fruits)\nprint(copie)',"Original et copie.","pomme,banane / +orange"],
+["Fonction","def bonjour():\n    print('Bonjour')\n    print('Bienvenue Said')\nbonjour()","def crée, puis on appelle.","Bonjour / Bienvenue Said"],
+["Appeler","def saluer():\n    print('Salut')\nsaluer()\nsaluer()\nsaluer()","On appelle trois fois.","Salut, Salut, Salut"],
+["Paramètre","def saluer(nom):\n    print('Bonjour', nom)\nsaluer('Said')\nsaluer('Amina')","nom reçoit chaque prénom.","Bonjour Said / Amina"],
+["Argument","def addition(a, b):\n    print(a + b)\naddition(3, 4)\naddition(10, 5)","3 plus 4, 10 plus 5.","7 / 15"],
+["return","def carre(x):\n    return x * x\nresultat = carre(5)\nprint(resultat)","return renvoie 25.","25"],
+["Valeur par défaut","def saluer(nom='ami'):\n    print('Bonjour', nom)\nsaluer()\nsaluer('Said')","Avec et sans argument.","Bonjour ami / Said"],
+["*args","def total(*nombres):\n    print(sum(nombres))\ntotal(1, 2, 3)\ntotal(10, 20)","Plusieurs nombres.","6 / 30"],
+["**kwargs","def infos(**data):\n    print(data['nom'], data['age'])\ninfos(nom='Said', age=30)","Clés et valeurs.","Said 30"],
+["lambda","double = lambda x: x * 2\nprint(double(8))\nprint(double(5))","8 fois 2, 5 fois 2.","16 / 10"],
+["Variable locale","def test():\n    x = 5\n    print(x)\ntest()\nprint('Fin')","x vit dans la fonction.","5 / Fin"],
+["global","compteur = 0\ndef ajouter():\n    global compteur\n    compteur += 1\najouter()\najouter()\nprint(compteur)","On ajoute deux fois.","2"],
+["Docstring",'def saluer():\n    """Dit bonjour"""\n    print("Bonjour")\nsaluer()\nprint(saluer.__doc__)',"Docstring explique.","Bonjour / Dit bonjour"],
+["Récursion","def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n-1)\nprint(fact(4))","4 fois 3 fois 2 fois 1.","24"],
+["map","nombres = [1, 2, 3]\nresultat = list(map(lambda x: x*10, nombres))\nprint(resultat)","Chaque nombre fois 10.","10, 20, 30"],
+["filter","nombres = [1, -2, 3, -4]\npositifs = list(filter(lambda x: x > 0, nombres))\nprint(positifs)","Garder les positifs.","1, 3"],
+["sorted","notes = [12, 5, 18, 9]\ntriees = sorted(notes)\nprint(triees)","Trier les notes.","5, 9, 12, 18"],
+["sum","prix = [10, 20, 30]\ntotal = sum(prix)\nprint(total)","10 plus 20 plus 30.","60"],
+["max min","notes = [12, 5, 18]\nprint(max(notes))\nprint(min(notes))","Plus grand, plus petit.","18 / 5"],
+["upper",'ville = "casa"\ngrand = ville.upper()\nprint(grand)',"Majuscules.","CASA"],
+["lower",'ville = "CASA"\npetit = ville.lower()\nprint(petit)',"Minuscules.","casa"],
+["strip",'nom = "  Said  "\npropre = nom.strip()\nprint(propre)',"Enlever les espaces.","Said"],
+["replace",'texte = "Bonjour Ali"\nnouveau = texte.replace("Ali", "Said")\nprint(nouveau)',"Remplacer Ali par Said.","Bonjour Said"],
+["split",'date = "2026-12-23"\nparties = date.split("-")\nprint(parties)',"Couper la date.","2026, 12, 23"],
+["join",'mots = ["Bonjour", "Said"]\nphrase = " ".join(mots)\nprint(phrase)',"Coller les mots.","Bonjour Said"],
+["startswith",'fichier = "photo.jpg"\nprint(fichier.startswith("photo"))\nprint(fichier.endswith(".jpg"))',"Début et fin.","True / True"],
+["import","import math\nprint(math.pi)\nprint(math.sqrt(25))","import apporte math.","3.14... / 5.0"],
+["random","import random\nde = random.randint(1, 6)\nprint(de)","Dé entre 1 et 6.","1 à 6"],
+["math","import math\nprint(math.sqrt(81))\nprint(math.floor(4.9))","Racine et arrondi.","9.0 / 4"],
+["datetime","from datetime import date\naujourdhui = date.today()\nprint(aujourdhui)","Date d'aujourd'hui.","2026-12-23"],
+["try","try:\n    resultat = 10 / 2\n    print(resultat)\nexcept:\n    print('Erreur')","10 divisé par 2.","5.0"],
+["except","try:\n    resultat = 10 / 0\n    print(resultat)\nexcept:\n    print('Impossible')","Division par zéro.","Impossible"],
+["Fichier écrire","f = open('note.txt', 'w')\nf.write('Salut Said')\nf.close()\nprint('Écrit')","Écrire dans note.txt.","Écrit"],
+["Fichier lire","f = open('note.txt')\ntexte = f.read()\nprint(texte)\nf.close()","Lire note.txt.","Salut Said"],
+["with","with open('note.txt') as f:\n    texte = f.read()\n    print(texte)","Ferme tout seul.","Salut Said"],
+["Classe","class Robot:\n    pass\nr = Robot()\nprint('Robot créé')","Modèle d'objet.","Robot créé"],
+["Objet","class Chien:\n    pass\nrex = Chien()\nmaxi = Chien()\nprint('Deux chiens')","Créer deux objets.","Deux chiens"],
+["__init__","class Robot:\n    def __init__(self, nom):\n        self.nom = nom\nr = Robot('Nao')\nprint(r.nom)","Préparer le nom.","Nao"],
+["self","class Robot:\n    def __init__(self, nom):\n        self.nom = nom\na = Robot('Nao')\nb = Robot('Pepper')\nprint(a.nom, b.nom)","Chaque objet, son nom.","Nao Pepper"],
+["Méthode","class Robot:\n    def parler(self):\n        print('Je suis un robot')\nr = Robot()\nr.parler()","Fonction dans la classe.","Je suis un robot"],
+["Bravo","for i in range(3):\n    print('Python', i)\nprint('Bravo Said')","Bravo, niveau avancé.","Python 0,1,2 / Bravo"]];
+let i=0,timer=null,playing=false;const $=id=>document.getElementById(id);
+function lireLigne(ligne){let t=ligne.trim();const m=t.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+if(m)return m[1]+" égal "+lireLigne(m[2]);
+return t.replace(/==/g," égal égal ").replace(/!=/g," différent de ")
+.replace(/\+=/g," plus égal ").replace(/\*\*/g," puissance ")
+.replace(/=/g," égal ").replace(/\+/g," plus ").replace(/-/g," moins ")
+.replace(/\*/g," fois ").replace(/\//g," divisé par ").replace(/%/g," modulo ")
+.replace(/>/g," plus grand que ").replace(/</g," plus petit que ")
+.replace(/[()\[\]{}"':]/g," ").replace(/,/g," virgule ")
+.replace(/\./g," point ").replace(/\s+/g," ").trim();}
+function show(){$('scene').textContent='🐍 Exercice '+(i+51)+' / 100';
+$('title').textContent='Exercice '+(i+51)+'. '+L[i][0];$('code').textContent=L[i][1];
+$('result').textContent=L[i][3];$('text').textContent=L[i][2];
+$('fill').style.width=((i+1)/50*100)+'%';}
+function speak(t){speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=1.05;u.pitch=1.25;
+const v=speechSynthesis.getVoices();
+const f=v.find(x=>x.lang.startsWith('fr')&&/female|woman|hortense|julie|amélie/i.test(x.name))||v.find(x=>x.lang.startsWith('fr'));
+if(f)u.voice=f;u.onstart=()=>$('stage').classList.add('talking');
+u.onend=u.onerror=()=>$('stage').classList.remove('talking');speechSynthesis.speak(u);}
+speechSynthesis.getVoices();
+function playOne(){show();
+const lignes=L[i][1].split("\n").map(lireLigne).join(". ");
+speak("Exercice "+(i+51)+". "+L[i][0]+". "+L[i][2]+
+" Exemple complet. "+lignes+". Résultat : "+L[i][3]+".");
+let left=20;$('timer').textContent='⏱ 20s';clearInterval(timer);
+timer=setInterval(()=>{left--;$('timer').textContent='⏱ '+Math.max(left,0)+'s';
+if(left<=0){clearInterval(timer);if(playing){if(i<49){i++;playOne();}else stopAll();}}},1000);}
+function playAll(){playing=true;playOne();}
+function stopAll(){playing=false;clearInterval(timer);
+speechSynthesis.cancel();$('stage').classList.remove('talking');}
+function next(){stopAll();i=(i+1)%50;show();}
+function prev(){stopAll();i=(i-1+50)%50;show();}
+show();
+</script>
+</body>
+</html>
